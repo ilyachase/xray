@@ -6,4 +6,10 @@ RUN apt-get update && apt-get install -y wget unzip curl && \
     chmod +x /usr/local/bin/xray && \
     rm Xray-linux-64.zip
 
-CMD ["xray", "run", "-c", "/usr/local/etc/xray/config.json"]
+WORKDIR /app
+COPY config.json .
+COPY entrypoint.sh .
+RUN chmod +x /app/entrypoint.sh
+
+CMD ["/app/entrypoint.sh"]
+
